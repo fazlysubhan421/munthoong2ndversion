@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mun Thoong Car Services Sdn Bhd | Bangsar Car Workshop</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#FF4500', // Automotive Orange/Red
+                        accentHover: '#CC3700',
+                        darkBg: '#0a0a0a',
+                        cardBg: '#141414',
+                        cardBorder: '#222222',
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://placehold.co/1920x1080/0a0a0a/333333?text=Bengkel+Kereta+Background')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Geometric Clip Paths */
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .clip-diagonal-reverse {
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        }
+        .clip-image {
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+        .btn-geo {
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            transition: all 0.3s ease;
+        }
+        .btn-geo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(255, 69, 0, 0.5);
+        }
+
+        /* Decorative Geometric Backgrounds */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Card Hover Effects */
+        .service-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 69, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        .service-card:hover::before {
+            left: 100%;
+        }
+        .service-card:hover {
+            border-color: #FF4500;
+        }
+        
+        .trust-badge {
+            animation: pulse-glow 2s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 5px rgba(255,69,0,0.2); }
+            to { box-shadow: 0 0 15px rgba(255,69,0,0.6); }
+        }
+    </style>
+</head>
+<body class="font-body antialiased relative">
+
+    <nav class="fixed w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-cardBorder transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-heading font-bold text-2xl tracking-wider text-white">
+                        MUN THOONG <span class="text-accent">AUTO</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-300 hover:text-accent font-medium uppercase text-sm tracking-widest transition-colors">About Us</a>
+                    <a href="#services" class="text-gray-300 hover:text-accent font-medium uppercase text-sm tracking-widest transition-colors">Services</a>
+                    <a href="#testimonials" class="text-gray-300 hover:text-accent font-medium uppercase text-sm tracking-widest transition-colors">Testimonials</a>
+                    <a href="#contact" class="text-gray-300 hover:text-accent font-medium uppercase text-sm tracking-widest transition-colors">Location</a>
+                    <a href="#contact" class="btn-geo bg-accent text-white px-6 py-2 font-heading tracking-widest hover:bg-accentHover">Contact Us</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-b border-cardBorder">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#about" class="text-gray-300 hover:text-accent block px-3 py-2 text-base font-medium uppercase">About Us</a>
+                <a href="#services" class="text-gray-300 hover:text-accent block px-3 py-2 text-base font-medium uppercase">Services</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-accent block px-3 py-2 text-base font-medium uppercase">Testimonials</a>
+                <a href="#contact" class="text-gray-300 hover:text-accent block px-3 py-2 text-base font-medium uppercase">Location</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-grid">
+        <!-- Geometric Background Accent -->
+        <div class="absolute top-0 right-0 w-3/4 h-full bg-accent opacity-10 clip-diagonal-reverse pointer-events-none -z-10"></div>
+        <div class="absolute -top-20 -left-20 w-64 h-64 border border-cardBorder rotate-45 pointer-events-none -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-cardBg border border-cardBorder px-4 py-2 rounded-none trust-badge">
+                        <div class="text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-sm font-medium">4.8 Rating • 467 Reviews</span>
+                    </div>
+                    
+                    <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-tight text-white">
+                        <span class="text-accent text-transparent bg-clip-text bg-gradient-to-r from-accent to-yellow-500">Transparent & Honest</span> Service<br>
+                        Your Trusted Workshop.
+                    </h1>
+                    
+                    <p class="text-gray-400 text-lg max-w-lg leading-relaxed">
+                        Mun Thoong Car Services Sdn Bhd specializes in vehicle repairs with professional expertise, no hidden charges, and quick response for breakdowns.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#contact" class="btn-geo bg-accent text-white px-8 py-4 font-heading text-lg tracking-widest text-center hover:bg-accentHover">
+                            Get a Quote <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="tel:0322019024" class="btn-geo bg-transparent border-2 border-white text-white px-8 py-4 font-heading text-lg tracking-widest text-center hover:bg-white hover:text-darkBg">
+                            <i class="fas fa-phone-alt mr-2"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image Area with Geometric Cut -->
+                <div class="relative hidden lg:block h-full min-h-[500px]">
+                    <div class="absolute inset-0 bg-accent clip-image translate-x-4 translate-y-4 opacity-50"></div>
+                    <div class="absolute inset-0 bg-cover bg-center clip-image border-4 border-cardBorder" style="background-image: url('https://placehold.co/800x1000/141414/ffffff?text=Mun+Thoong+Workshop');">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-cardBg relative">
+        <!-- SVG Decorative Triangle -->
+        <svg class="absolute bottom-0 left-0 text-darkBg w-48 h-48 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <polygon points="0,100 100,100 0,0" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Geometric Image Grid -->
+                <div class="grid grid-cols-2 gap-4 relative">
+                    <img src="https://placehold.co/400x500/1f1f1f/555555?text=Mechanic+Working" alt="Mechanic" class="w-full h-full object-cover btn-geo">
+                    <img src="https://placehold.co/400x500/0a0a0a/444444?text=Workshop+View" alt="Workshop" class="w-full h-full object-cover btn-geo mt-12">
+                    <!-- Accent box -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent w-24 h-24 rotate-45 -z-10 shadow-[0_0_30px_rgba(255,69,0,0.3)]"></div>
+                </div>
+
+                <!-- About Text -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="h-1 w-12 bg-accent"></div>
+                        <h3 class="font-heading text-accent tracking-widest uppercase">About Us</h3>
+                    </div>
+                    <h2 class="font-heading text-4xl lg:text-5xl font-bold uppercase">Automotive Experts You Can Rely On.</h2>
+                    <p class="text-gray-400 text-lg leading-relaxed pb-4">
+                        At <strong>Mun Thoong Car Services Sdn Bhd</strong>, we understand that your car is a crucial investment. With years of experience in the industry, we are committed to providing the highest level of service.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 bg-darkBg border border-accent rounded-sm w-8 h-8 flex items-center justify-center text-accent mr-4">
+                                <i class="fas fa-check text-sm"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-heading text-xl uppercase mb-1">Vast Experience</h4>
+                                <p class="text-gray-400 text-sm">Experts in repairing various vehicle models and issues.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 bg-darkBg border border-accent rounded-sm w-8 h-8 flex items-center justify-center text-accent mr-4">
+                                <i class="fas fa-eye text-sm"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-heading text-xl uppercase mb-1">Transparent Service (No Hidden Fees)</h4>
+                                <p class="text-gray-400 text-sm">We explain every cost before work begins. No surprises on your bill.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 bg-darkBg border border-accent rounded-sm w-8 h-8 flex items-center justify-center text-accent mr-4">
+                                <i class="fas fa-user-cog text-sm"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-heading text-xl uppercase mb-1">Friendly & Professional Technicians</h4>
+                                <p class="text-gray-400 text-sm">Our team is always ready to answer your questions and assist with your problems.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-darkBg relative z-10">
+        <!-- Geometric lines -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none" 
+             style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 1px, transparent 50px);">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="flex justify-center items-center space-x-4 mb-4">
+                    <div class="h-1 w-8 bg-accent"></div>
+                    <h3 class="font-heading text-accent tracking-widest uppercase">Our Expertise</h3>
+                    <div class="h-1 w-8 bg-accent"></div>
+                </div>
+                <h2 class="font-heading text-4xl lg:text-5xl font-bold uppercase">Our Services List</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-cardBg border border-cardBorder p-8 rounded-none group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-darkBg border-2 border-accent flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
+                        <i class="fas fa-car-battery text-2xl text-accent group-hover:text-white"></i>
+                    </div>
+                    <h4 class="font-heading text-2xl uppercase mb-3">Battery Replacement</h4>
+                    <p class="text-gray-400 text-sm">Vehicle electrical system inspection and high-quality battery replacement to ensure smooth engine starts.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-cardBg border border-cardBorder p-8 rounded-none group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-darkBg border-2 border-accent flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
+                        <i class="fas fa-life-ring text-2xl text-accent group-hover:text-white"></i>
+                    </div>
+                    <h4 class="font-heading text-2xl uppercase mb-3">Tire Replacement</h4>
+                    <p class="text-gray-400 text-sm">Comprehensive tire services including new tire replacement, balancing, and wheel alignment for safe driving.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-cardBg border border-cardBorder p-8 rounded-none group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-darkBg border-2 border-accent flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
+                        <i class="fas fa-cogs text-2xl text-accent group-hover:text-white"></i>
+                    </div>
+                    <h4 class="font-heading text-2xl uppercase mb-3">Engine / Gearbox Repair</h4>
+                    <p class="text-gray-400 text-sm">Major and minor repairs for engine and transmission (gearbox) systems by our experienced technical experts.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-cardBg border border-cardBorder p-8 rounded-none group hover:-translate-y-2 lg:col-start-1 lg:ml-[16.666%]">
+                    <div class="w-16 h-16 bg-darkBg border-2 border-accent flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
+                        <i class="fas fa-truck-pickup text-2xl text-accent group-hover:text-white"></i>
+                    </div>
+                    <h4 class="font-heading text-2xl uppercase mb-3">Breakdown Assistance</h4>
+                    <p class="text-gray-400 text-sm">Quick response for roadside breakdowns. We are ready to assist with towing or basic on-site repairs.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-cardBg border border-cardBorder p-8 rounded-none group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-darkBg border-2 border-accent flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
+                        <i class="fas fa-oil-can text-2xl text-accent group-hover:text-white"></i>
+                    </div>
+                    <h4 class="font-heading text-2xl uppercase mb-3">General Service</h4>
+                    <p class="text-gray-400 text-sm">Periodic service according to mileage schedule. Engine oil change, oil filter replacement, brake inspection, and vehicle fluids.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-accent relative clip-diagonal">
+        <div class="absolute inset-0 bg-[url('https://placehold.co/1920x800/ff4500/dd3300?text=Pattern')] bg-cover mix-blend-multiply opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold uppercase text-white mb-12">Why Choose Us?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-darkBg/20 backdrop-blur-sm border border-white/20 hover:bg-darkBg/40 transition-colors btn-geo">
+                    <i class="fas fa-tags text-4xl text-white mb-4"></i>
+                    <h4 class="font-heading text-2xl uppercase text-white mb-2">Transparent Pricing</h4>
+                    <p class="text-white/80 text-sm">No hidden charges. Honest quotes based on customer reviews.</p>
+                </div>
+                
+                <div class="p-6 bg-darkBg/20 backdrop-blur-sm border border-white/20 hover:bg-darkBg/40 transition-colors btn-geo">
+                    <i class="fas fa-stopwatch text-4xl text-white mb-4"></i>
+                    <h4 class="font-heading text-2xl uppercase text-white mb-2">Quick Response</h4>
+                    <p class="text-white/80 text-sm">Our team acts fast, especially during emergency breakdown situations.</p>
+                </div>
+                
+                <div class="p-6 bg-darkBg/20 backdrop-blur-sm border border-white/20 hover:bg-darkBg/40 transition-colors btn-geo">
+                    <i class="fas fa-handshake text-4xl text-white mb-4"></i>
+                    <h4 class="font-heading text-2xl uppercase text-white mb-2">Friendly Service</h4>
+                    <p class="text-white/80 text-sm">Professional technicians who are easy to talk to regarding any car issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 bg-cardBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="h-1 w-12 bg-accent"></div>
+                        <h3 class="font-heading text-accent tracking-widest uppercase">Testimonials</h3>
+                    </div>
+                    <h2 class="font-heading text-4xl lg:text-5xl font-bold uppercase">What Our Customers Say</h2>
+                </div>
+                <div class="text-right">
+                    <div class="text-3xl font-bold text-white mb-1">4.8 / 5.0 <i class="fas fa-star text-yellow-400"></i></div>
+                    <p class="text-gray-400 text-sm">Based on 467 Google reviews</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-darkBg border-t-4 border-accent p-8 relative shadow-lg">
+                    <i class="fas fa-quote-right absolute top-6 right-8 text-4xl text-cardBg"></i>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Very fast service and transparent pricing. They explained the damage clearly without forcing unnecessary part replacements. Highly recommended for Bangsar residents."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-cardBg rounded-full flex items-center justify-center font-heading font-bold text-xl mr-4 border border-cardBorder">CB</div>
+                        <div>
+                            <h5 class="font-heading text-lg uppercase">Chua Bingchuan</h5>
+                            <span class="text-gray-500 text-xs">Google Reviewer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-darkBg border-t-4 border-accent p-8 relative shadow-lg">
+                    <i class="fas fa-quote-right absolute top-6 right-8 text-4xl text-cardBg"></i>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Car broke down suddenly. Called Mun Thoong and they sent a mechanic very quickly. The mechanic was very professional and friendly. The best!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-cardBg rounded-full flex items-center justify-center font-heading font-bold text-xl mr-4 border border-cardBorder">SR</div>
+                        <div>
+                            <h5 class="font-heading text-lg uppercase">Shah Riff</h5>
+                            <span class="text-gray-500 text-xs">Google Reviewer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-darkBg border-t-4 border-accent p-8 relative shadow-lg">
+                    <i class="fas fa-quote-right absolute top-6 right-8 text-4xl text-cardBg"></i>
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"No hidden fees at all. The mechanic checked thoroughly and explained the issue. Transparent pricing which is hard to find nowadays. Will definitely come back."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-cardBg rounded-full flex items-center justify-center font-heading font-bold text-xl mr-4 border border-cardBorder">ST</div>
+                        <div>
+                            <h5 class="font-heading text-lg uppercase">Shen Thuu Tay</h5>
+                            <span class="text-gray-500 text-xs">Google Reviewer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-2 bg-darkBg overflow-hidden">
+        <div class="max-w-[1920px] mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-1">
+                <div class="relative group aspect-square overflow-hidden bg-cardBg">
+                    <img src="https://placehold.co/600x600/111/444?text=Fasiliti+Bengkel" alt="Gallery 1" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                </div>
+                <div class="relative group aspect-square overflow-hidden bg-cardBg">
+                    <img src="https://placehold.co/600x600/181818/555?text=Kerja+Pembaikan" alt="Gallery 2" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                </div>
+                <div class="relative group aspect-square overflow-hidden bg-cardBg col-span-2 row-span-2 md:col-span-2 md:row-span-1 hidden md:block">
+                    <img src="https://placehold.co/1200x600/0a0a0a/333?text=Mun+Thoong+Exterior" alt="Exterior Bengkel" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                </div>
+                <div class="relative group aspect-square overflow-hidden bg-cardBg md:col-start-1 md:row-start-2">
+                     <img src="https://placehold.co/600x600/141414/666?text=Servis+Tayar" alt="Gallery 4" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                </div>
+                <div class="relative group aspect-square overflow-hidden bg-cardBg md:col-start-2 md:row-start-2">
+                     <img src="https://placehold.co/600x600/222/777?text=Pasukan+Mekanik" alt="Gallery 5" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-darkBg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Details & Form (Takes 5 columns) -->
+                <div class="lg:col-span-5 space-y-10">
+                    <div>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="h-1 w-12 bg-accent"></div>
+                            <h3 class="font-heading text-accent tracking-widest uppercase">Contact Us</h3>
+                        </div>
+                        <h2 class="font-heading text-4xl lg:text-5xl font-bold uppercase mb-6">Visit Our Workshop</h2>
+                        <p class="text-gray-400 mb-8">Book your service slot today or visit our workshop directly for an immediate inspection.</p>
+                    </div>
+                    
+                    <!-- Info Blocks -->
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-cardBg border border-cardBorder flex items-center justify-center text-accent mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading text-xl uppercase mb-1">Full Address</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">20, Persiaran Ara Kiri, Bangsar,<br>59100 Kuala Lumpur,<br>Federal Territory of Kuala Lumpur</p>
+                                <p class="text-gray-500 text-xs mt-1">Plus Code: 4MH9+4X Kuala Lumpur</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-cardBg border border-cardBorder flex items-center justify-center text-accent mr-4 flex-shrink-0">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading text-xl uppercase mb-1">Operating Hours</h4>
+                                <ul class="text-gray-400 text-sm space-y-1">
+                                    <li class="flex justify-between w-48"><span>Monday – Saturday:</span> <span>8:30 AM – 7:00 PM</span></li>
+                                    <li class="flex justify-between w-48 text-accent font-medium"><span>Sunday:</span> <span>Closed</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-cardBg border border-cardBorder flex items-center justify-center text-accent mr-4 flex-shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading text-xl uppercase mb-1">Office Line</h4>
+                                <p class="text-white text-lg font-bold">03-2201 9024</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Booking Form -->
+                    <div class="bg-cardBg p-6 border border-cardBorder relative mt-8">
+                        <div class="absolute -top-3 -right-3 w-6 h-6 bg-accent rotate-45"></div>
+                        <h4 class="font-heading text-2xl uppercase mb-4">Inquire / Book Service</h4>
+                        <form class="space-y-4" onsubmit="event.preventDefault(); alert('This is a demo form. Please use the Call/WhatsApp buttons below.');">
+                            <div>
+                                <input type="text" placeholder="Your Name" class="w-full bg-darkBg border border-cardBorder px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" required>
+                            </div>
+                            <div>
+                                <input type="tel" placeholder="Phone Number" class="w-full bg-darkBg border border-cardBorder px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" required>
+                            </div>
+                            <div>
+                                <select class="w-full bg-darkBg border border-cardBorder px-4 py-3 text-gray-400 focus:outline-none focus:border-accent transition-colors">
+                                    <option value="" disabled selected>Select Service Type...</option>
+                                    <option value="battery">Battery Replacement</option>
+                                    <option value="tire">Tire Replacement</option>
+                                    <option value="engine">Engine/Gearbox Repair</option>
+                                    <option value="service">General Service</option>
+                                    <option value="other">Others / Inspection</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full btn-geo bg-white text-darkBg font-heading font-bold uppercase py-4 hover:bg-accent hover:text-white transition-colors tracking-widest">
+                                Send Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Map & CTA Map (Takes 7 columns) -->
+                <div class="lg:col-span-7 flex flex-col h-full min-h-[500px]">
+                    <div class="flex-grow bg-cardBg border border-cardBorder relative">
+                        <!-- Placeholder for Map if iframe fails -->
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-600 z-0">Loading Map...</div>
+                        
+                        <!-- Embed Google Maps pointing directly to address/search -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.8298717808264!2d101.66449177607733!3d3.140026600000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4990c00827ad%3A0xcda993a42eb63c0b!2s20%2C%20Persiaran%20Ara%20Kiri%2C%20Bangsar%2C%2059100%20Kuala%20Lumpur%2C%20Wilayah%20Persekutuan%20Kuala%20Lumpur!5e0!3m2!1sen!2smy!4v1700000000000!5m2!1sen!2smy" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; position:relative; z-index:10;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+                        </iframe>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <a href="https://maps.google.com/?q=20,+Persiaran+Ara+Kiri,+Bangsar,+59100+Kuala+Lumpur" target="_blank" class="btn-geo bg-accent text-white py-4 flex items-center justify-center font-heading tracking-widest hover:bg-accentHover">
+                            <i class="fas fa-directions mr-2"></i> Get Directions
+                        </a>
+                        <a href="https://wa.me/60322019024" target="_blank" class="btn-geo bg-[#25D366] text-white py-4 flex items-center justify-center font-heading tracking-widest hover:bg-green-600">
+                            <i class="fab fa-whatsapp text-xl mr-2"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#050505] border-t border-cardBorder pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Logo Col -->
+                <div>
+                    <h2 class="font-heading font-bold text-3xl tracking-wider text-white mb-4">
+                        MUN THOONG <span class="text-accent">AUTO</span>
+                    </h2>
+                    <p class="text-gray-500 text-sm mb-6 max-w-xs">
+                        Your preferred automotive service center in Bangsar. Providing high-quality, honest, and transparent repair services for a long time.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded bg-cardBg border border-cardBorder flex items-center justify-center text-gray-400 hover:text-white hover:border-accent transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded bg-cardBg border border-cardBorder flex items-center justify-center text-gray-400 hover:text-white hover:border-accent transition-colors"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-heading text-xl uppercase mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-500 hover:text-accent text-sm transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-500 hover:text-accent text-sm transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-accent text-sm transition-colors">Car Services</a></li>
+                        <li><a href="#testimonials" class="text-gray-500 hover:text-accent text-sm transition-colors">Customer Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Mini -->
+                <div>
+                    <h4 class="font-heading text-xl uppercase mb-6 text-white">Immediate Assistance</h4>
+                    <p class="text-gray-500 text-sm mb-2">Need towing or breakdown assistance? Contact us directly:</p>
+                    <a href="tel:0322019024" class="inline-block text-2xl font-bold font-heading text-accent hover:text-white transition-colors mb-4">03-2201 9024</a>
+                    <p class="text-gray-600 text-xs">
+                        Monday – Saturday: 8:30 AM – 7:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-cardBorder pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Mun Thoong Car Services Sdn Bhd. All Rights Reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="hover:text-gray-300">Terms & Conditions</a>
+                    <a href="#" class="hover:text-gray-300">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-darkBg/95');
+                navbar.classList.remove('bg-darkBg/90');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-darkBg/95');
+                navbar.classList.add('bg-darkBg/90');
+            }
+        });
+        
+        // Close mobile menu on click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
